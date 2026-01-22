@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Countdown Timer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="timer-card">
+            <h1 class="title">🎯 Countdown Timer</h1>
+            
+            <div class="input-section">
+                <label for="target-date">Select Target Date & Time:</label>
+                <input type="datetime-local" id="target-date" class="date-input">
+                <input type="text" id="event-name" class="event-input" placeholder="Event Name (optional)">
+                <button id="start-btn" class="start-btn">Start Countdown</button>
+            </div>
+
+            <div id="countdown-display" class="countdown-display hidden">
+                <h2 id="event-title" class="event-title"></h2>
+                
+                <div class="countdown-grid">
+                    <div class="time-box">
+                        <div class="time-value" id="days">00</div>
+                        <div class="time-label">Days</div>
+                    </div>
+                    <div class="time-box">
+                        <div class="time-value" id="hours">00</div>
+                        <div class="time-label">Hours</div>
+                    </div>
+                    <div class="time-box">
+                        <div class="time-value" id="minutes">00</div>
+                        <div class="time-label">Minutes</div>
+                    </div>
+                    <div class="time-box">
+                        <div class="time-value" id="seconds">00</div>
+                        <div class="time-label">Seconds</div>
+                    </div>
+                </div>
+
+                <div id="completion-message" class="completion-message hidden">
+                    🎉 Time's Up! 🎉
+                </div>
+
+                <button id="reset-btn" class="reset-btn">Set New Date</button>
+            </div>
+        </div>
+
+        <div class="embed-info">
+            <h3>📋 Embed Instructions</h3>
+            <p><strong>For Miro:</strong></p>
+            <ol>
+                <li>Host this file on a web server</li>
+                <li>In Miro, add an "Embed" widget</li>
+                <li>Paste your hosted URL</li>
+                <li>Resize as needed</li>
+            </ol>
+            <p><strong>Current URL:</strong> <code id="current-url">file://...</code></p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
