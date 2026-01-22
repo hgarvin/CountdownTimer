@@ -111,10 +111,24 @@ function updateCountdown() {
     const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
     const seconds = Math.floor((distance % (1000 * 60)) / 1000);
     
-    daysEl.textContent = padZero(days);
-    hoursEl.textContent = padZero(hours);
-    minutesEl.textContent = padZero(minutes);
-    secondsEl.textContent = padZero(seconds);
+    // Smooth number updates with animation
+    updateNumberWithAnimation(daysEl, padZero(days));
+    updateNumberWithAnimation(hoursEl, padZero(hours));
+    updateNumberWithAnimation(minutesEl, padZero(minutes));
+    updateNumberWithAnimation(secondsEl, padZero(seconds));
+}
+
+function updateNumberWithAnimation(element, newValue) {
+    if (element.textContent !== newValue) {
+        element.classList.add('updating');
+        element.style.animation = 'numberChange 0.3s ease';
+        element.textContent = newValue;
+        
+        setTimeout(() => {
+            element.classList.remove('updating');
+            element.style.animation = '';
+        }, 300);
+    }
 }
 
 function padZero(num) {
@@ -125,13 +139,33 @@ function padZero(num) {
 const urlParams = new URLSearchParams(window.location.search);
 const dateParam = urlParams.get('date');
 const eventParam = urlParams.get('event');
+const hideControls = urlParams.get('embed') === 'true' || urlParams.get('hideControls') === 'true';
+
+// Detect if running in iframe (embedded in Miro or elsewhere)
+const isEmbedded = window.self !== window.top || hideControls;
+
+if (isEmbedded || hideControls) {
+    document.body.classList.add('embed-mode');
+    document.querySelector('.embed-info').style.display = 'none';
+}
 
 if (dateParam) {
     const paramDate = new Date(dateParam);
     if (paramDate > new Date()) {
-        targetDateInput.value = formatDateForInput(paramDate);
-        if (eventParam) {
-            eventNameInput.value = decodeURIComponent(eventParam);
+        targetDate = paramDate;
+        const eventName = eventParam ? decodeURIComponent(eventParam) : 'Counting down to...';
+        eventTitle.textContent = eventName;
+        
+        // Auto-start countdown if date is provided
+        if (isEmbedded || hideControls) {
+            inputSection.classList.add('hidden');
+            countdownDisplay.classList.remove('hidden');
+            startCountdown();
+        } else {
+            targetDateInput.value = formatDateForInput(paramDate);
+            if (eventParam) {
+                eventNameInput.value = decodeURIComponent(eventParam);
+            }
         }
     }
 }
